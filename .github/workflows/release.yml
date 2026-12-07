@@ -44,4 +44,5 @@ jobs:
         # snyk/actions/golang Docker action uses its own Go and reports a stdlib the binaries don't contain.
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk monitor
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
+        run: snyk monitor --org="$SNYK_ORG_ID"

@@ -30,4 +30,5 @@ jobs:
       - name: Snyk test
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: snyk test --severity-threshold=high
+          SNYK_ORG_ID: ${{ vars.SNYK_ORG_ID }}
+        run: snyk test --org="$SNYK_ORG_ID" --severity-threshold=high
